@@ -227,6 +227,28 @@ return {
     -- Same config for C
     dap.configurations.c = dap.configurations.cpp
 
+    -- Define Odin launch config
+    dap.configurations.odin = {
+      {
+        name = 'Launch Odin (CodeLLDB)',
+        type = 'codelldb',
+        request = 'launch', -- We're launching the program
+        program = function()
+          local folder_name = vim.fn.fnamemodify(vim.fn.getcwd(), ':t')
+          local exe = folder_name .. (is_win and '.exe' or '')
+          return debug_program_path() or (vim.fn.getcwd() .. (is_win and '\\' or '/') .. exe)
+        end,
+        cwd = '${workspaceFolder}', -- Set working directory to the workspace folder
+        stopOnEntry = false, -- Don't stop at entry point
+        args = function()
+          local input = vim.fn.input 'Enter arguments: '
+          return input == '' and {} or vim.split(input, '%s+')
+        end,
+      },
+    }
+
+    dap.set_log_level 'TRACE'
+
     if is_win then
       -- Define PHP debug adapter
       dap.adapters.php = {

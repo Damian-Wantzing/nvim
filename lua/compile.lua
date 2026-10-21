@@ -88,6 +88,8 @@ local function find_build_file()
   while true do
     if vim.uv.fs_stat(dir .. '/Makefile') ~= nil then
       return 'make clean all', dir
+    elseif vim.uv.fs_stat(dir .. '/build.sh') ~= nil then
+      return './build.sh', dir
     elseif vim.uv.fs_stat(dir .. '/build.bat') ~= nil then
       return './build.bat', dir
     elseif dir == cwd then
