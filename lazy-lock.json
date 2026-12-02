@@ -1,7 +1,7 @@
 {
   "Comment.nvim": { "branch": "master", "commit": "e30b7f2008e52442154b66f7c519bfd2f1e32acb" },
   "LuaSnip": { "branch": "master", "commit": "c9b9a22904c97d0eb69ccb9bab76037838326817" },
-  "aidiff": { "branch": "main", "commit": "1650f499cd8d8da5d2a2b46f0eb5a772ab463b4c" },
+  "aidiff": { "branch": "main", "commit": "b815e7bd8a491586f027050546c5274f20437470" },
   "claudecode.nvim": { "branch": "main", "commit": "7b8b7090c16f4151401a281741a4bf37050ebd26" },
   "cmp-nvim-lsp": { "branch": "main", "commit": "99290b3ec1322070bcfb9e846450a46f6efa50f0" },
   "cmp-path": { "branch": "main", "commit": "91ff86cd9c29299a64f968ebb45846c485725f23" },

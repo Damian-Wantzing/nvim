@@ -24,7 +24,18 @@ return {
   },
   keys = {
     { '<leader>c', nil, desc = 'AI/Claude Code' },
-    { '<leader>cc', '<cmd>ClaudeCode<cr>', desc = 'Toggle Claude' },
+    {
+      '<leader>cc',
+      function()
+        local closed = require('window').close_aidiff()
+        if closed == false then
+          return
+        end
+        -- coming from the aidiff view, focus Claude instead of toggling it away
+        vim.cmd(closed and 'ClaudeCodeFocus' or 'ClaudeCode')
+      end,
+      desc = 'Toggle Claude',
+    },
     { '<leader>cf', '<cmd>ClaudeCodeFocus<cr>', desc = 'Focus Claude' },
     { '<leader>cr', '<cmd>ClaudeCode --resume<cr>', desc = 'Resume Claude' },
     { '<leader>cC', '<cmd>ClaudeCode --continue<cr>', desc = 'Continue Claude' },

@@ -11,7 +11,18 @@ return {
   },
   cmd = 'Neotree',
   keys = {
-    { '<C-n>', ':Neotree toggle<CR>', { desc = 'NeoTree reveal' } },
+    {
+      '<C-n>',
+      function()
+        local closed = require('window').close_aidiff()
+        if closed == false then
+          return
+        end
+        -- coming from the aidiff view, show the tree instead of toggling it away
+        vim.cmd(closed and 'Neotree focus' or 'Neotree toggle')
+      end,
+      desc = 'NeoTree reveal',
+    },
   },
   opts = {
     filesystem = {

@@ -112,6 +112,17 @@ M.set_buffer_in_right = function(buf)
   vim.api.nvim_win_set_buf(window, buf)
 end
 
+-- close the aidiff view if it is open: nil when it was not open, false when it
+-- stays open because its diff has unsaved edits
+M.close_aidiff = function()
+  local diffview = package.loaded['aidiff.diffview']
+  if not diffview or not diffview.find_windows().sidebar then
+    return nil
+  end
+  require('aidiff.sidebar').close()
+  return diffview.find_windows().sidebar == nil
+end
+
 M.activate_right = function()
   vim.api.nvim_set_current_win(right_window(vim.api.nvim_get_current_buf()))
 end
