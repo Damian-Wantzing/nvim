@@ -6,6 +6,13 @@ return {
   build = 'make release',
   cmd = 'AIDiff',
   keys = {
-    { '<leader>i', '<cmd>AIDiff<cr>', desc = 'aidiff: toggle viewer' },
+    { '<leader>id', '<cmd>AIDiff<cr>', desc = 'a[I]diff: toggle [D]iff viewer' },
+    {
+      '<leader>is',
+      function()
+        require('aidiff.cli').run { 'snap', vim.fn.getcwd() }
+      end,
+      desc = 'a[I]diff: take [S]napshot',
+    },
   },
 }
